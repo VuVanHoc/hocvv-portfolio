@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Curriculum Vitae</title>
 <meta name="claude:search" content="A one-column curriculum vitae in the classic Oxford CV template style, set in a formal Times-style serif: centred name and contact line, ruled section headings, dates aligned right. A side panel lets you tick which projects go into the CV, then export it as an A4 PDF.">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400&family=Geist:wght@500;600&display=swap" rel="stylesheet">
@@ -74,7 +75,7 @@ h2.s{font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:.06e
 <div class="layout">
   <aside class="side" aria-label="CV options">
     <div class="btns">
-      <a href="index.html">← Portfolio</a>
+      <a href="index.html" id="back">← Portfolio</a>
       <button class="mini" id="reset" type="button" style="min-height:44px;font-size:14px">Reset picks</button>
       <button class="go" id="pdf" type="button">Export PDF</button>
     </div>
@@ -93,6 +94,8 @@ h2.s{font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:.06e
   const host = u => u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
   const TYPES = { company: "Company projects", personal: "Personal projects" };
   const KEY = "cv-picks-v1";
+  // Mở trong cửa sổ xem nhanh của portfolio: ẩn nút quay lại
+  if (location.hash === "#embed") { document.getElementById("back").remove(); document.getElementById("reset").style.gridColumn = "1/-1"; }
   document.title = (P.fullName || P.name) + " · CV";
   if (D.sample) document.getElementById("sample").innerHTML = `<div class="sample">Some sections still hold sample content (marked TODO in data.js).</div>`;
 

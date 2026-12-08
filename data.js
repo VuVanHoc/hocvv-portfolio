@@ -41,13 +41,40 @@ window.SITE = {
     ]
   },
 
-  // Điểm mạnh tech stack. level: 1-5
+  // Logo tech stack chạy carousel trên portfolio (ảnh trong img/stack/)
+  stackLogos: [
+    { name: "TypeScript", logo: "img/stack/tsicon.webp" },
+    { name: "React", logo: "img/stack/react.webp" },
+    { name: "Next.js", logo: "img/stack/nextjs.webp" },
+    { name: "JavaScript", logo: "img/stack/jsicon.webp" },
+    { name: "Tailwind CSS", logo: "img/stack/tailwind.webp" },
+    { name: "Node.js", logo: "img/stack/nodejs.webp" },
+    { name: "NestJS", logo: "img/stack/nestjs.webp" },
+    { name: "Express", logo: "img/stack/express.webp" },
+    { name: "HTML5", logo: "img/stack/html5.webp" },
+    { name: "CSS3", logo: "img/stack/css.webp" },
+    { name: "Sass", logo: "img/stack/sass.webp" },
+    { name: "PostgreSQL", logo: "img/stack/postgresql.webp" },
+    { name: "MySQL", logo: "img/stack/mysql.webp" },
+    { name: "MongoDB", logo: "img/stack/mongodb.webp" },
+    { name: "CouchDB", logo: "img/stack/couchdb.webp" },
+    { name: "AWS", logo: "img/stack/aws.webp" },
+    { name: "Git", logo: "img/stack/git.webp" },
+    { name: "GitHub", logo: "img/stack/github.webp" },
+    { name: "GitLab", logo: "img/stack/gitlab.webp" },
+    { name: "Bitbucket", logo: "img/stack/bitbucket.webp" },
+    { name: "Figma", logo: "img/stack/figma.webp" },
+    { name: "Jira", logo: "img/stack/jira.webp" },
+    { name: "Trello", logo: "img/stack/trello.webp" }
+  ],
+
+  // Nhóm kỹ năng (hiện dạng chữ dưới carousel và trong CV)
   skills: [
-    { group: "Frontend", level: 5, items: ["TypeScript", "JavaScript", "React", "Next.js", "Tailwind CSS", "Sass", "HTML5 / CSS3"] },
-    { group: "Backend", level: 4, items: ["Node.js", "NestJS", "Express"] },
-    { group: "Databases", level: 4, items: ["PostgreSQL", "MySQL", "MongoDB", "CouchDB"] },
-    { group: "Cloud & Tools", level: 4, items: ["AWS", "Git", "GitHub", "GitLab", "Bitbucket"] },
-    { group: "Product & Design", level: 3, items: ["Figma", "Jira", "Trello", "UI/UX"] }
+    { group: "Frontend", items: ["TypeScript", "JavaScript", "React", "Next.js", "Tailwind CSS", "Sass", "HTML5 / CSS3"] },
+    { group: "Backend", items: ["Node.js", "NestJS", "Express"] },
+    { group: "Databases", items: ["PostgreSQL", "MySQL", "MongoDB", "CouchDB"] },
+    { group: "Cloud & Tools", items: ["AWS", "Git", "GitHub", "GitLab", "Bitbucket"] },
+    { group: "Product & Design", items: ["Figma", "Jira", "Trello", "UI/UX"] }
   ],
 
   // TODO: thay bằng kinh nghiệm thật (công ty, thời gian, thành tích có số liệu)
