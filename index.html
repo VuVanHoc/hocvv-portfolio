@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio</title>
+<meta name="claude:search" content="A personal web developer portfolio with a dark, high-tech hero lit by an electric blue glow, headline metrics in gradient numerals, tech stack strengths, project cards with screenshots and results, and a work experience timeline. Minimal layout with a link to a printable CV.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, precise engineer; few words, numbers do the talking.
+   IDEA: a product launch page for a developer: dark console glass, electric light, measured output.
+   PICTURE: the dark hero with a blue light field and fading grid; metrics glow as gradient numerals.
+   COLOUR and TYPE: near-black #05070d, electric blue #2f6bff to cyan #22d3ee, white ground below; Geist + Geist Mono.
+   LAYOUT: dark first screen into a white page, cards with screenshots, timeline with hanging years. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#05070d);--ink:light-dark(#0a0f1c,#e7ecf7);--mute:light-dark(#5a6478,#8d97ad);
+  --line:light-dark(#e6e9f0,#171c2a);--soft:light-dark(#f5f7fb,#0a0e18);
+  --blue:light-dark(#2563eb,#4d8dff);--grad:linear-gradient(100deg,#5b8cff 0%,#2f6bff 45%,#22d3ee 100%);
+  --night:#05070d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Geist,Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.025em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding:clamp(56px,8vw,112px) 0}
+.mono{font-family:"Geist Mono",ui-monospace,monospace;font-size:13px}
+.sample{background:#fff4c2;color:#4a3b00;font-size:13px;text-align:center;padding:8px 16px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid rgba(255,255,255,.18);color:#fff;white-space:nowrap;background:rgba(255,255,255,.04);transition:background .2s,border-color .2s}
+.btn:hover{border-color:rgba(255,255,255,.4)}
+.btn.solid{background:#2f6bff;border-color:#2f6bff;box-shadow:0 0 0 1px rgba(255,255,255,.08) inset,0 8px 30px -8px #2f6bff}
+.btn.solid:hover{background:#4a7fff}
+a:focus-visible,.btn:focus-visible{outline:2px solid #22d3ee;outline-offset:3px}
+/* dark top */
+.top{background:var(--night);color:#e7ecf7;position:relative;isolation:isolate;overflow:hidden}
+.top::before{content:"";position:absolute;inset:0;z-index:-1;
+  background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:56px 56px;mask-image:radial-gradient(ellipse 80% 70% at 70% 30%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 80% 70% at 70% 30%,#000 20%,transparent 75%)}
+.top::after{content:"";position:absolute;z-index:-1;width:900px;height:900px;right:-260px;top:-380px;border-radius:50%;
+  background:radial-gradient(circle,rgba(47,107,255,.55) 0%,rgba(34,211,238,.18) 40%,transparent 68%);filter:blur(20px)}
+nav{position:sticky;top:0;z-index:5;background:rgba(5,7,13,.72);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07);color:#e7ecf7}
+nav .wrap{display:flex;align-items:center;gap:28px;height:64px}
+nav .logo{font-weight:700;font-size:17px;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px}
+nav .logo i{width:10px;height:10px;border-radius:3px;background:var(--grad);box-shadow:0 0 14px #2f6bff}
+nav .links{display:flex;gap:24px;font-size:14px}
+nav .links a{text-decoration:none;color:#9aa4bb;white-space:nowrap;padding:10px 0}
+nav .links a:hover{color:#fff}
+.hero{padding:clamp(56px,8vw,120px) 0 clamp(40px,5vw,72px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:56px;align-items:end}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);border-radius:999px;padding:6px 14px 6px 10px;color:#b6c0d6;margin-bottom:24px}
+.pill i{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 10px #22c55e}
+.hero h1{font-size:clamp(40px,6.2vw,78px);font-weight:700;max-width:15ch;color:#fff}
+.hero h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.tag{font-size:clamp(17px,1.8vw,20px);color:#9aa4bb;max-width:48ch;margin:22px 0 32px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.card-glass{border:1px solid rgba(255,255,255,.1);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border-radius:20px;padding:24px;backdrop-filter:blur(8px)}
+.me{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+.me img{width:64px;height:64px;border-radius:16px;object-fit:cover;border:1px solid rgba(255,255,255,.15)}
+.me b{display:block;color:#fff;font-size:18px}.me span{color:#9aa4bb;font-size:14px}
+.kv{display:grid;gap:14px;margin:0}
+.kv dt{color:#7f8aa3}.kv dd{margin:2px 0 0;color:#e7ecf7;font-weight:500}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.08)}
+.metric{padding:clamp(28px,4vw,48px) 24px clamp(28px,4vw,48px) 0}
+.metric+.metric{border-left:1px solid rgba(255,255,255,.08);padding-left:24px}
+.metric b{display:block;font-weight:700;font-size:clamp(40px,5vw,64px);line-height:1;letter-spacing:-.03em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.metric span{display:block;margin-top:12px;font-size:14px;color:#9aa4bb;max-width:24ch}
+/* sections */
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:44px}
+.head .mono{color:var(--blue);display:block;margin-bottom:12px}
+.head h2{font-size:clamp(32px,4vw,48px);font-weight:700}
+.head p{color:var(--mute);margin:0;max-width:48ch}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:56px;align-items:start}
+.about p{font-size:19px;margin:0;line-height:1.55}
+.contact-list{list-style:none;padding:0;margin:32px 0 0;font-size:15px;color:var(--mute)}
+.contact-list li{padding:12px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px}
+.contact-list b{color:var(--ink);font-weight:500;overflow-wrap:anywhere;text-align:right}
+.contact-list a{text-decoration:none}.contact-list a:hover{color:var(--blue)}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,196px),1fr));gap:16px}
+.skill{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:24px}
+.skill h3{font-size:19px;font-weight:600;margin-bottom:14px;display:flex;justify-content:space-between;gap:8px;letter-spacing:-.01em}
+.skill h3 small{font:500 12px "Geist Mono",monospace;color:var(--mute)}
+.meter{height:4px;border-radius:2px;background:var(--line);margin-bottom:18px;overflow:hidden}.meter i{display:block;height:100%;background:var(--grad);border-radius:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0}
+.chips li{font-size:13px;padding:4px 10px;border-radius:8px;background:var(--soft);border:1px solid var(--line)}
+.projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:24px}
+.card{border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg);transition:border-color .25s,box-shadow .25s,transform .25s}
+.card:hover{border-color:color-mix(in srgb,var(--blue) 50%,var(--line));box-shadow:0 20px 50px -24px rgba(47,107,255,.45);transform:translateY(-3px)}
+.shot{aspect-ratio:16/10;background:var(--soft);border-bottom:1px solid var(--line);overflow:hidden}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.body{padding:24px;display:flex;flex-direction:column;gap:14px;flex:1}
+.card .meta{display:flex;justify-content:space-between;gap:12px;color:var(--mute)}
+.card .meta .mono{color:var(--blue)}
+.card h3{font-size:22px;font-weight:600;letter-spacing:-.015em}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:14px 0;border-block:1px solid var(--line)}
+.nums b{display:block;font-weight:700;font-size:28px;line-height:1;letter-spacing:-.02em;color:var(--blue);white-space:nowrap}
+.nums span{font-size:13px;color:var(--mute)}
+.card .links{display:flex;gap:18px;margin-top:auto;font-size:14px;font-weight:600}
+.card .links a{color:var(--blue);text-decoration:none;padding:10px 0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:-16px 0 28px}
+.tabs button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--mute);font:500 14px Geist,sans-serif;cursor:pointer}
+.tabs button span{font:500 12px "Geist Mono",monospace;opacity:.7;margin-left:4px}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.xp{list-style:none;margin:0;padding:0}
+.xp>li{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;padding:32px 0;border-top:1px solid var(--line)}
+.xp .when{color:var(--blue);white-space:nowrap;padding-top:4px}
+.xp h3{font-size:22px;font-weight:600;letter-spacing:-.015em}
+.xp .co{color:var(--mute);margin:6px 0 14px}
+.xp ul.ach{margin:0 0 16px;padding-left:18px}.xp ul.ach li{padding:3px 0}
+.xp strong{color:var(--blue);font-weight:600}
+footer{background:var(--night);color:#e7ecf7;position:relative;overflow:hidden;isolation:isolate}
+footer::after{content:"";position:absolute;z-index:-1;width:700px;height:700px;left:-200px;bottom:-460px;border-radius:50%;background:radial-gradient(circle,rgba(47,107,255,.5),transparent 65%);filter:blur(20px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between;padding-top:72px;padding-bottom:56px}
+footer h2{font-size:clamp(30px,4vw,48px);font-weight:700;max-width:16ch;color:#fff}
+footer small{display:block;width:100%;color:#7f8aa3;font-size:13px;padding-top:24px;border-top:1px solid rgba(255,255,255,.08)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.metric:nth-child(3){border-left:0;padding-left:0}.metric:nth-child(n+3){border-top:1px solid rgba(255,255,255,.08)}.about{grid-template-columns:1fr;gap:24px}.xp>li{grid-template-columns:1fr;gap:8px}}
+@media(max-width:600px){nav .links{display:none}.metric b{font-size:36px}.metric{padding-right:12px}.metric+.metric{padding-left:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="data.js"></script>
+<script>
+{
+  const D = window.SITE, P = D.profile;
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  // Tô sáng các con số (%, x, K/M, ms, +) trong thành tích
+  const hl = s => esc(s).replace(/(\d[\d.,]*\s?(%|x|K\+?|M\+?|ms|\+)?)/g, "<strong>$1</strong>");
+  const host = u => u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+  // Từ cuối của tagline được tô gradient
+  const tag = esc(P.tagline.replace(/\.$/, "")).replace(/(\S+\s+\S+\s+\S+)$/, "<em>$1</em>.");
+  const links = [["Email", P.email && "mailto:" + P.email, P.email], ["Phone", P.phone && "tel:" + P.phone.replace(/[^\d+]/g, ""), P.phone], ["GitHub", P.github, P.github && host(P.github)], ["LinkedIn", P.linkedin, P.linkedin && "LinkedIn profile"], ["Telegram", P.telegram, P.telegram && "@" + host(P.telegram).split("/").pop()], ["Website", P.website, P.website && host(P.website)]].filter(l => l[1]);
+  document.title = P.name + " · Portfolio";
+  const TYPES = { company: "Company", personal: "Personal" };
+  const counts = D.projects.reduce((a, p) => (a[p.type] = (a[p.type] || 0) + 1, a), {});
+  const tabs = Object.keys(counts).length > 1 ? `<div class="tabs" role="tablist">${[["all", "All", D.projects.length], ...Object.keys(TYPES).filter(k => counts[k]).map(k => [k, TYPES[k], counts[k]])].map(([k, l, n], i) => `<button role="tab" data-f="${k}" aria-selected="${i === 0}">${l} <span>${n}</span></button>`).join("")}</div>` : "";
+  const card = p => `<article class="card">
+        ${p.image ? `<div class="shot"><img src="${esc(p.image)}" alt="${esc(p.name)} screenshot" loading="lazy"></div>` : ""}
+        <div class="body">
+          <div class="meta"><span class="mono">${esc(TYPES[p.type] || "")}${p.category ? " · " + esc(p.category) : ""}</span><span>${esc(p.year)}</span></div>
+          <h3>${esc(p.name)}</h3>
+          <p>${esc(p.summary)}</p>
+          ${p.metrics?.length ? `<div class="nums">${p.metrics.map(m => `<div><b>${esc(m.value)}</b><span>${esc(m.label)}</span></div>`).join("")}</div>` : ""}
+          <ul class="chips">${p.stack.map(i => `<li>${esc(i)}</li>`).join("")}</ul>
+          ${p.link || p.repo ? `<div class="links">${p.link ? `<a href="${esc(p.link)}">Live site ↗</a>` : ""}${p.repo ? `<a href="${esc(p.repo)}">Code ↗</a>` : ""}</div>` : ""}
+        </div>
+      </article>`;
+
+  document.getElementById("app").innerHTML = `
+  ${D.sample ? `<div class="sample">Some sections still hold sample content (marked TODO in data.js)</div>` : ""}
+  <div class="top">
+  <nav><div class="wrap">
+    <a class="logo" href="#top"><i></i>${esc(P.name)}</a>
+    <div class="links"><a href="#about">About</a><a href="#stack">Stack</a><a href="#projects">Projects</a><a href="#experience">Experience</a></div>
+    <a class="btn solid" href="cv.html">View CV</a>
+  </div></nav>
+
+  <header class="hero" id="top"><div class="wrap">
+    <div>
+      <span class="pill mono"><i></i>Open to new opportunities</span>
+      <h1>${tag}</h1>
+      <p class="tag">${esc(P.title)} based in ${esc(P.location)}. ${esc(P.summary.split(". ")[0])}.</p>
+      <div class="cta"><a class="btn solid" href="#projects">See projects</a><a class="btn" href="cv.html">Download CV</a></div>
+    </div>
+    <aside class="card-glass">
+      <div class="me">${P.avatar ? `<img src="${esc(P.avatar)}" alt="">` : ""}<div><b>${esc(P.fullName || P.name)}</b><span>${esc(P.title)}</span></div></div>
+      <dl class="kv">
+        <div><dt class="mono">Currently</dt><dd>${esc(D.experience[0]?.role)} · ${esc(D.experience[0]?.company)}</dd></div>
+        <div><dt class="mono">Core stack</dt><dd>${esc(D.skills[0].items.slice(0, 4).join(" · "))}</dd></div>
+        <div><dt class="mono">Based in</dt><dd>${esc(P.location)}</dd></div>
+      </dl>
+    </aside>
+  </div></header>
+
+  <section class="wrap" aria-label="Key numbers"><div class="metrics">
+    ${P.highlights.map(h => `<div class="metric"><b>${esc(h.value)}</b><span>${esc(h.label)}</span></div>`).join("")}
+  </div></section>
+  </div>
+
+  <section class="band" id="about"><div class="wrap about">
+    <div class="head" style="margin:0"><div><span class="mono">About</span><h2>Overview</h2></div></div>
+    <div>
+      <p>${esc(P.summary)}</p>
+      <ul class="contact-list">
+        ${links.map(l => `<li>${l[0]}<b><a href="${esc(l[1])}">${esc(l[2])}</a></b></li>`).join("")}
+      </ul>
+    </div>
+  </div></section>
+
+  <section class="band" id="stack" style="background:var(--soft);border-block:1px solid var(--line)"><div class="wrap">
+    <div class="head"><div><span class="mono">Stack</span><h2>Tech stack strengths</h2></div><p>Where I go deepest, rated by hands-on production experience.</p></div>
+    <div class="skills">
+      ${D.skills.map(s => `<div class="skill"><h3>${esc(s.group)}<small>${s.level}/5</small></h3>
+        <div class="meter" aria-label="Level ${s.level} of 5"><i style="width:${s.level * 20}%"></i></div>
+        <ul class="chips">${s.items.map(i => `<li>${esc(i)}</li>`).join("")}</ul></div>`).join("")}
+    </div>
+  </div></section>
+
+  <section class="band" id="projects"><div class="wrap">
+    <div class="head"><div><span class="mono">Work</span><h2>Selected projects</h2></div><p>Company and personal projects, shipped to real users.</p></div>
+    ${tabs}
+    <div class="projects" id="plist"></div>
+  </div></section>
+
+  <section class="band" id="experience" style="padding-top:0"><div class="wrap">
+    <div class="head"><div><span class="mono">Career</span><h2>Experience</h2></div></div>
+    <ol class="xp">
+      ${D.experience.map(e => `<li>
+        <div class="when mono">${esc(e.start)} — ${esc(e.end)}</div>
+        <div><h3>${esc(e.role)}</h3><p class="co">${esc(e.company)} · ${esc(e.location)}</p>
+          <ul class="ach">${e.achievements.map(a => `<li>${hl(a)}</li>`).join("")}</ul>
+          <ul class="chips">${e.stack.map(i => `<li>${esc(i)}</li>`).join("")}</ul></div>
+      </li>`).join("")}
+    </ol>
+  </div></section>
+
+  <footer><div class="wrap">
+    <h2>Have a product in mind? Let's build it.</h2>
+    <div class="cta">
+      ${P.email ? `<a class="btn solid" href="mailto:${esc(P.email)}">${esc(P.email)}</a>` : ""}
+      <a class="btn" href="cv.html">Download CV</a>
+    </div>
+    <small>© ${new Date().getFullYear()} ${esc(P.fullName || P.name)}</small>
+  </div></footer>`;
+
+  const plist = document.getElementById("plist");
+  const show = f => { plist.innerHTML = D.projects.filter(p => f === "all" || p.type === f).map(card).join(""); };
+  show("all");
+  document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll(".tabs button").forEach(x => x.setAttribute("aria-selected", x === b));
+    show(b.dataset.f);
+  }));
+}
+</script>
+</body>
+</html>

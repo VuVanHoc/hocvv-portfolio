@@ -1,36 +1,24 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Portfolio + CV
 
-## Getting Started
+Static site, không cần build. 3 file chính:
 
-First, run the development server:
+- `data.js` — **toàn bộ nội dung** (profile, số liệu nổi bật, tech stack, kinh nghiệm, dự án, học vấn). Chỉ cần sửa file này.
+- `index.html` — trang portfolio.
+- `cv.html` — CV theo Oxford style. Bấm **Export PDF** (hoặc Ctrl/Cmd+P → Save as PDF, khổ A4, tắt Headers and footers).
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Thêm dự án mới
+Copy một khối trong `projects` ở `data.js`, sửa nội dung, ảnh chụp màn hình bỏ vào `img/`.
+- `type: "company"` hoặc `"personal"`: portfolio hiện tất cả, có tab lọc theo loại.
+- `cv: true`: dự án được tick sẵn trong CV. Trên trang CV có bảng chọn để tick/bỏ tick dự án trước khi Export PDF.
+Khi đã thay hết nội dung thật, đặt `sample: false` để ẩn dòng "Sample content".
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Deploy lên Cloudflare
+Repo đã có sẵn `wrangler.jsonc` (static assets, không build).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+**Workers (luồng mặc định của Cloudflare):** Workers & Pages → Create → Import a repository → chọn repo.
+Build command: để trống. Deploy command: `npx wrangler deploy`.
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+**Hoặc Pages:** Create → "Looking to deploy Pages? Get started" → Import Git repository.
+Framework preset: None, Build command: để trống, Build output directory: `/`.
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+Mỗi lần push lên `main`, site tự deploy lại.
