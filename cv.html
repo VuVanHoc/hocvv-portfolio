@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curriculum Vitae</title>
+<meta name="claude:search" content="A one-column curriculum vitae in the classic Oxford CV template style, set in a formal Times-style serif: centred name and contact line, ruled section headings, dates aligned right. A side panel lets you tick which projects go into the CV, then export it as an A4 PDF.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400&family=Geist:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: formal, office-ready, quiet. Every line earns its place.
+   IDEA: the Oxford careers-service CV: a single A4 sheet, black on white.
+   PICTURE: the sheet itself on a dark desk, with a slim panel to choose projects.
+   COLOUR and TYPE: black ink on white paper; Tinos (Times New Roman metrics) for the sheet, Geist for the controls.
+   LAYOUT: one column, ruled section heads, organisation left, dates right; picker beside the sheet on wide screens. */
+:root{color-scheme:light dark;--desk:light-dark(#eef1f6,#05070d);--panel:light-dark(#ffffff,#0c111d);--ink:light-dark(#0a0f1c,#e7ecf7);--mute:light-dark(#5a6478,#8d97ad);--line:light-dark(#e2e6ee,#1b2232);--blue:#2f6bff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--desk);color:var(--ink);font:15px/1.5 Geist,system-ui,sans-serif;overflow-x:clip}
+.layout{display:grid;grid-template-columns:300px 210mm;gap:28px;justify-content:center;align-items:start;padding:24px 16px 56px}
+.side{position:sticky;top:24px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:16px}
+.side h2{font-size:16px;margin:0;font-weight:600}
+.side p{margin:0;color:var(--mute);font-size:13px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btns a,.btns button,.mini{min-height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 14px Geist,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;padding:0 12px}
+.btns button.go{background:var(--blue);border-color:var(--blue);color:#fff;grid-column:1/-1}
+.mini{min-height:32px;font-size:12px;font-weight:500;padding:0 10px}
+.grp{display:grid;gap:4px}
+.grp h3{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:500;color:var(--mute);margin:4px 0 2px}
+.pick{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:8px;cursor:pointer;font-size:14px}
+.pick:hover{background:color-mix(in srgb,var(--blue) 8%,transparent)}
+.pick input{width:18px;height:18px;margin:1px 0 0;accent-color:var(--blue);flex:none}
+.pick small{display:block;color:var(--mute);font-size:12px}
+.count{font-size:13px;color:var(--mute)}
+.hint{font-size:12px;color:var(--mute)}.hint[hidden]{display:none}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.sample{background:#fff4c2;color:#4a3b00;font-size:13px;padding:8px 10px;border-radius:8px}
+/* the sheet */
+.page{width:210mm;min-height:297mm;background:#fff;color:#000;padding:16mm 18mm;
+  box-shadow:0 1px 2px rgba(10,20,60,.08),0 16px 48px rgba(10,20,60,.18);
+  font:11pt/1.35 Tinos,"Times New Roman",Times,serif}
+.page a{color:inherit;text-decoration:none}
+header{text-align:center;padding-bottom:7pt;border-bottom:.75pt solid #000;margin-bottom:2pt}
+header h1{font-size:20pt;font-weight:700;letter-spacing:.04em;margin:0 0 2pt;text-transform:uppercase}
+header .sub{font-style:italic;margin:0 0 3pt}
+header .contact{font-size:10pt;margin:0;display:flex;flex-wrap:wrap;justify-content:center;column-gap:5pt}
+header .contact span:not(:last-child)::after{content:"|";margin-left:5pt}
+section{margin-top:9pt}
+h2.s{font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin:0 0 4pt;padding-bottom:1pt;border-bottom:.5pt solid #000}
+.entry{margin-bottom:6pt;break-inside:avoid}
+.row{display:flex;justify-content:space-between;gap:12pt;align-items:baseline}
+.row b{font-weight:700}
+.row .d{white-space:nowrap}
+.row i{font-style:italic}
+.page ul{margin:2pt 0 0;padding-left:14pt}
+.page li{margin:1pt 0}
+.profile{margin:0}
+.kv{display:grid;grid-template-columns:32mm minmax(0,1fr);gap:2pt 10pt;margin:0}
+.kv dt{font-weight:700}.kv dd{margin:0}
+.tech{font-size:10pt;font-style:italic}
+@media(max-width:1100px){.layout{grid-template-columns:minmax(0,210mm)}.side{position:static}.page{width:100%}}
+@media(max-width:600px){.page{padding:20px 16px;min-height:0;font-size:10.5pt}.row{flex-wrap:wrap}.kv{grid-template-columns:1fr}.kv dd{margin-bottom:4pt}}
+@page{size:A4;margin:14mm 16mm}
+@media print{
+  body{background:#fff}
+  .side{display:none}
+  .layout{display:block;padding:0}
+  .page{width:auto;min-height:0;margin:0;padding:0;box-shadow:none}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="side" aria-label="CV options">
+    <div class="btns">
+      <a href="index.html">← Portfolio</a>
+      <button class="mini" id="reset" type="button" style="min-height:44px;font-size:14px">Reset picks</button>
+      <button class="go" id="pdf" type="button">Export PDF</button>
+    </div>
+    <p class="hint" id="hint" hidden>If no dialog opens, press Ctrl+P (Cmd+P on Mac), choose “Save as PDF”, paper A4, and turn off headers and footers.</p>
+    <div id="sample"></div>
+    <div><h2>Projects in this CV</h2><p class="count" id="count"></p></div>
+    <div id="picks"></div>
+  </aside>
+  <article class="page" id="cv"></article>
+</div>
+<script src="data.js"></script>
+<script>
+{
+  const D = window.SITE, P = D.profile;
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const host = u => u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+  const TYPES = { company: "Company projects", personal: "Personal projects" };
+  const KEY = "cv-picks-v1";
+  document.title = (P.fullName || P.name) + " · CV";
+  if (D.sample) document.getElementById("sample").innerHTML = `<div class="sample">Some sections still hold sample content (marked TODO in data.js).</div>`;
+
+  // Chọn dự án: mặc định theo cờ `cv` trong data.js, lựa chọn được nhớ trong trình duyệt
+  const defaults = () => D.projects.filter(p => p.cv).map(p => p.name);
+  let picked;
+  try { picked = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+  if (!Array.isArray(picked)) picked = defaults();
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(picked)); } catch (e) {} };
+
+  const groups = Object.keys(TYPES).map(t => [t, D.projects.filter(p => p.type === t)]).filter(g => g[1].length);
+  const other = D.projects.filter(p => !TYPES[p.type]);
+  if (other.length) groups.push(["other", other]);
+  document.getElementById("picks").innerHTML = groups.map(([t, list]) => `<div class="grp">
+      <h3>${esc(TYPES[t] || "Other projects")}<button class="mini" type="button" data-all="${t}">Toggle all</button></h3>
+      ${list.map(p => `<label class="pick"><input type="checkbox" value="${esc(p.name)}"><span>${esc(p.name)}<small>${esc(p.category || p.role || "")}</small></span></label>`).join("")}
+    </div>`).join("");
+  const boxes = [...document.querySelectorAll(".pick input")];
+
+  const entry = p => `<div class="entry">
+      <div class="row"><b>${esc(p.name)}</b><span class="d">${esc(p.year)}</span></div>
+      <div class="row"><i>${esc(p.role)}${p.category ? `, ${esc(p.category)}` : ""}</i><span class="d">${p.link ? `<a href="${esc(p.link)}">${esc(host(p.link))}</a>` : p.repo ? `<a href="${esc(p.repo)}">${esc(host(p.repo))}</a>` : ""}</span></div>
+      <ul><li>${esc(p.summary)}</li>${p.metrics?.length ? `<li>Key results: ${p.metrics.map(m => `${esc(m.value)} ${esc(m.label)}`).join("; ")}.</li>` : ""}</ul>
+      ${p.stack?.length ? `<div class="tech">Technologies: ${p.stack.map(esc).join(", ")}</div>` : ""}
+    </div>`;
+
+  const contact = [P.location && esc(P.location), P.phone && esc(P.phone),
+    P.email && `<a href="mailto:${esc(P.email)}">${esc(P.email)}</a>`,
+    P.website && `<a href="${esc(P.website)}">${esc(host(P.website))}</a>`,
+    P.github && `<a href="${esc(P.github)}">${esc(host(P.github))}</a>`,
+    P.linkedin && `<a href="${esc(P.linkedin)}">LinkedIn</a>`].filter(Boolean);
+
+  const render = () => {
+    boxes.forEach(b => b.checked = picked.includes(b.value));
+    const chosen = D.projects.filter(p => picked.includes(p.name));
+    document.getElementById("count").textContent = `${chosen.length} of ${D.projects.length} selected. Ticks are remembered in this browser.`;
+    const company = chosen.filter(p => p.type !== "personal"), personal = chosen.filter(p => p.type === "personal");
+    document.getElementById("cv").innerHTML = `
+    <header>
+      <h1>${esc(P.fullName || P.name)}</h1>
+      <p class="sub">${esc(P.title)}</p>
+      <p class="contact">${contact.map(c => `<span>${c}</span>`).join("")}</p>
+    </header>
+
+    <section><h2 class="s">Profile</h2><p class="profile">${esc(P.summary)}</p></section>
+
+    <section><h2 class="s">Education</h2>
+      ${D.education.map(e => `<div class="entry">
+        <div class="row"><b>${esc(e.school)}</b><span class="d">${esc(e.location)}</span></div>
+        <div class="row"><i>${esc(e.degree)}${e.note ? `; ${esc(e.note)}` : ""}</i><span class="d">${esc(e.start)} – ${esc(e.end)}</span></div>
+      </div>`).join("")}
+    </section>
+
+    <section><h2 class="s">Professional Experience</h2>
+      ${D.experience.map(e => `<div class="entry">
+        <div class="row"><b>${esc(e.company)}</b><span class="d">${esc(e.location)}</span></div>
+        <div class="row"><i>${esc(e.role)}</i><span class="d">${esc(e.start)} – ${esc(e.end)}</span></div>
+        <ul>${e.achievements.map(a => `<li>${esc(a)}</li>`).join("")}</ul>
+        ${e.stack?.length ? `<div class="tech">Technologies: ${e.stack.map(esc).join(", ")}</div>` : ""}
+      </div>`).join("")}
+    </section>
+
+    ${company.length ? `<section><h2 class="s">Selected Projects</h2>${company.map(entry).join("")}</section>` : ""}
+    ${personal.length ? `<section><h2 class="s">Personal Projects</h2>${personal.map(entry).join("")}</section>` : ""}
+
+    <section><h2 class="s">Technical Skills</h2>
+      <dl class="kv">${D.skills.map(s => `<dt>${esc(s.group)}</dt><dd>${s.items.map(esc).join(", ")}</dd>`).join("")}</dl>
+    </section>
+
+    ${D.certifications?.length || D.languages?.length ? `<section><h2 class="s">Additional Information</h2>
+      <dl class="kv">
+        ${D.certifications?.length ? `<dt>Certifications</dt><dd>${D.certifications.map(c => `${esc(c.name)} (${esc(c.year)})`).join("; ")}</dd>` : ""}
+        ${D.languages?.length ? `<dt>Languages</dt><dd>${D.languages.map(esc).join("; ")}</dd>` : ""}
+      </dl>
+    </section>` : ""}`;
+  };
+
+  boxes.forEach(b => b.addEventListener("change", () => {
+    picked = boxes.filter(x => x.checked).map(x => x.value); save(); render();
+  }));
+  document.querySelectorAll("[data-all]").forEach(btn => btn.addEventListener("click", () => {
+    const g = btn.closest(".grp"), inGroup = [...g.querySelectorAll("input")].map(i => i.value);
+    const allOn = inGroup.every(v => picked.includes(v));
+    picked = allOn ? picked.filter(v => !inGroup.includes(v)) : [...new Set([...picked, ...inGroup])];
+    save(); render();
+  }));
+  document.getElementById("reset").addEventListener("click", () => { picked = defaults(); save(); render(); });
+  document.getElementById("pdf").addEventListener("click", () => {
+    document.getElementById("hint").hidden = false;
+    try { window.print(); } catch (e) {}
+  });
+  render();
+}
+</script>
+</body>
+</html>
