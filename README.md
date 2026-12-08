@@ -12,10 +12,13 @@ Copy một khối trong `projects` ở `data.js`, sửa nội dung, ảnh chụp
 - `cv: true`: dự án được tick sẵn trong CV. Trên trang CV có bảng chọn để tick/bỏ tick dự án trước khi Export PDF.
 Khi đã thay hết nội dung thật, đặt `sample: false` để ẩn dòng "Sample content".
 
-## Deploy lên Cloudflare Pages
-1. Đẩy thư mục này lên một GitHub repo.
-2. Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git → chọn repo.
-3. Framework preset: **None**, Build command: để trống, Build output directory: `/`.
-4. Deploy. Mỗi lần push sửa `data.js`, site tự cập nhật.
+## Deploy lên Cloudflare
+Repo đã có sẵn `wrangler.jsonc` (static assets, không build).
 
-Hoặc không cần Git: `npx wrangler pages deploy . --project-name=portfolio`.
+**Workers (luồng mặc định của Cloudflare):** Workers & Pages → Create → Import a repository → chọn repo.
+Build command: để trống. Deploy command: `npx wrangler deploy`.
+
+**Hoặc Pages:** Create → "Looking to deploy Pages? Get started" → Import Git repository.
+Framework preset: None, Build command: để trống, Build output directory: `/`.
+
+Mỗi lần push lên `main`, site tự deploy lại.
