@@ -299,13 +299,13 @@ footer a{text-decoration:none}footer a:hover{color:var(--blue)}
   </div></header>
 
   <section class="band" id="projects" style="padding-top:0"><div class="wrap">
-    <div class="head"><div><span class="mono">01 · Work</span><h2>Selected projects</h2></div><p>Company and personal projects, shipped to real users.</p></div>
+    <div class="head"><div><span class="mono">Work</span><h2>Selected projects</h2></div><p>Company and personal projects, shipped to real users.</p></div>
     ${tabs}
     <div class="projects" id="plist"></div>
   </div></section>
 
   <section class="band" id="experience" style="padding-top:0"><div class="wrap">
-    <div class="head"><div><span class="mono">02 · Career</span><h2>Experience</h2></div><p>Measured outcomes, not just responsibilities.</p></div>
+    <div class="head"><div><span class="mono">Career</span><h2>Experience</h2></div><p>Measured outcomes, not just responsibilities.</p></div>
     <ol class="xp">
       ${D.experience.map(e => `<li class="tile">
         <div class="when mono">${esc(e.start)} — ${esc(e.end)}<small>${esc(e.location)}</small></div>
@@ -317,7 +317,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--blue)}
   </div></section>
 
   <section class="band stack" id="stack" style="padding-top:0"><div class="wrap">
-    <div class="head"><div><span class="mono">03 · Stack</span><h2>Tech stack</h2></div><p>Tools I use every day to ship production products.</p></div>
+    <div class="head"><div><span class="mono">Stack</span><h2>Tech stack</h2></div><p>Tools I use every day to ship production products.</p></div>
     <div class="bento">
       <div class="tile marquee" aria-label="Technologies">
         ${[0, 1].map(r => {
@@ -330,7 +330,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--blue)}
   </div></section>
 
   <section class="band" id="about" style="padding-top:0"><div class="wrap">
-    <div class="head"><div><span class="mono">04 · About</span><h2>Overview</h2></div></div>
+    <div class="head"><div><span class="mono">About</span><h2>Overview</h2></div></div>
     <div class="bento">
       <div class="tile about"><span class="label mono">Profile</span><p>${esc(P.summary)}</p></div>
       <div class="tile contact"><ul>${links.map(l => `<li><a href="${esc(l[1])}"${/^(mailto|tel):/.test(l[1]) ? "" : ' target="_blank" rel="noopener"'}><span>${l[0]}</span><b>${esc(l[2])}</b></a></li>`).join("")}</ul></div>
