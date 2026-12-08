@@ -251,10 +251,6 @@ footer a{text-decoration:none}footer a:hover{color:var(--blue)}
 .float.f1{top:22%;left:-18%;display:flex;align-items:center;gap:12px}
 .float.f1 b{font:700 34px/1 Archivo,sans-serif;color:var(--blue);letter-spacing:-.03em}
 .float.f1 span{font-size:13px;color:var(--mute);line-height:1.35;max-width:12ch}
-.float.f2{bottom:4%;left:-26%;width:210px;padding:8px;animation-delay:-2s;text-decoration:none;color:inherit}
-.float.f2 .bar{display:flex;gap:5px;padding:2px 4px 8px}.float.f2 .bar i{width:7px;height:7px;border-radius:50%;background:var(--line2)}
-.float.f2 img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:10px}
-.float.f2 small{display:grid;gap:1px;white-space:nowrap;padding:8px 4px 2px;font-size:12px;color:var(--mute)}.float.f2 small b{color:var(--ink)}
 .float.f3{top:4%;right:-8%;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--ink);border-radius:999px;padding:8px 14px;animation-delay:-4s}
 .float.f3 i{width:8px;height:8px;border-radius:50%;background:#22c55e}
 .float.f4{bottom:30%;right:-14%;animation-delay:-5s}
@@ -266,8 +262,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--blue)}
 .ico svg{width:22px;height:22px}
 .metric.accent .metric .ico,.metric.accent .ico{background:rgba(255,255,255,.16);color:#fff}
 @media(max-width:960px){.bold .stage{grid-template-columns:1fr}.visual{--s:min(380px,64vw);margin:40px auto 0}.feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.visual{--s:min(300px,66vw)}.float.f2,.float.f4{display:none}.float.f1{top:auto;bottom:10%;left:-12%;padding:10px}.float.f1 b{font-size:26px}.float.f3{right:-6%}.bold .cta .socials{width:100%}}
-/* motion */
+@media(max-width:640px){.visual{--s:min(300px,66vw)}/* motion */
 @keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .hero .tile{animation:up .8s var(--ease) both}
 .hero .tile:nth-child(2){animation-delay:.08s}.hero .tile:nth-child(3){animation-delay:.16s}.hero .tile:nth-child(4){animation-delay:.22s}.hero .tile:nth-child(5){animation-delay:.28s}.hero .tile:nth-child(6){animation-delay:.34s}
@@ -370,7 +365,6 @@ footer a{text-decoration:none}footer a:hover{color:var(--blue)}
         <div class="cut"><img src="${esc(P.cutout || P.portrait)}" alt="Portrait of ${esc(P.fullName || P.name)}"></div>
         <div class="float f3"><i></i>Available for new projects</div>
         <div class="float f1"><b>${esc(P.highlights[0]?.value)}</b><span>${esc(P.highlights[0]?.label)}</span></div>
-        ${D.projects[0]?.image ? `<a class="float f2" href="#p-${slug(D.projects[0])}" aria-label="${esc(D.projects[0].name)}: view details"><div class="bar"><i></i><i></i><i></i></div><img src="${esc(D.projects[0].image)}" alt=""><small><b>${esc(D.projects[0].name)}</b>${esc(D.projects[0].category || "")}</small></a>` : ""}
         <div class="float f4"><small>Core stack</small><div>${D.stackLogos.slice(0, 4).map(t => `<img src="${esc(t.logo)}" alt="${esc(t.name)}" title="${esc(t.name)}">`).join("")}</div></div>
       </div>
     </div>
