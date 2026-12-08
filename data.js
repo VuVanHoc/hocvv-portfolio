@@ -45,31 +45,32 @@ window.SITE = {
     ]
   },
 
-  // Logo tech stack chạy carousel trên portfolio (ảnh trong img/stack/)
+  // Logo tech stack chạy carousel trên portfolio.
+  // icon: logo đơn sắc SVG (img/icons/, lấy từ simpleicons.org), logo: ảnh màu dự phòng (img/stack/)
   stackLogos: [
-    { name: "TypeScript", logo: "img/stack/tsicon.webp" },
-    { name: "React", logo: "img/stack/react.webp" },
-    { name: "Next.js", logo: "img/stack/nextjs.webp" },
-    { name: "JavaScript", logo: "img/stack/jsicon.webp" },
-    { name: "Tailwind CSS", logo: "img/stack/tailwind.webp" },
-    { name: "Node.js", logo: "img/stack/nodejs.webp" },
-    { name: "NestJS", logo: "img/stack/nestjs.webp" },
-    { name: "Express", logo: "img/stack/express.webp" },
-    { name: "HTML5", logo: "img/stack/html5.webp" },
-    { name: "CSS3", logo: "img/stack/css.webp" },
-    { name: "Sass", logo: "img/stack/sass.webp" },
-    { name: "PostgreSQL", logo: "img/stack/postgresql.webp" },
-    { name: "MySQL", logo: "img/stack/mysql.webp" },
-    { name: "MongoDB", logo: "img/stack/mongodb.webp" },
-    { name: "CouchDB", logo: "img/stack/couchdb.webp" },
-    { name: "AWS", logo: "img/stack/aws.webp" },
-    { name: "Git", logo: "img/stack/git.webp" },
-    { name: "GitHub", logo: "img/stack/github.webp" },
-    { name: "GitLab", logo: "img/stack/gitlab.webp" },
-    { name: "Bitbucket", logo: "img/stack/bitbucket.webp" },
-    { name: "Figma", logo: "img/stack/figma.webp" },
-    { name: "Jira", logo: "img/stack/jira.webp" },
-    { name: "Trello", logo: "img/stack/trello.webp" }
+    { name: "TypeScript", icon: "img/icons/typescript.svg", logo: "img/stack/tsicon.webp" },
+    { name: "React", icon: "img/icons/react.svg", logo: "img/stack/react.webp" },
+    { name: "Next.js", icon: "img/icons/nextdotjs.svg", logo: "img/stack/nextjs.webp" },
+    { name: "JavaScript", icon: "img/icons/javascript.svg", logo: "img/stack/jsicon.webp" },
+    { name: "Tailwind CSS", icon: "img/icons/tailwindcss.svg", logo: "img/stack/tailwind.webp" },
+    { name: "Node.js", icon: "img/icons/nodedotjs.svg", logo: "img/stack/nodejs.webp" },
+    { name: "NestJS", icon: "img/icons/nestjs.svg", logo: "img/stack/nestjs.webp" },
+    { name: "Express", icon: "img/icons/express.svg", logo: "img/stack/express.webp" },
+    { name: "HTML5", icon: "img/icons/html5.svg", logo: "img/stack/html5.webp" },
+    { name: "CSS3", icon: "img/icons/css.svg", logo: "img/stack/css.webp" },
+    { name: "Sass", icon: "img/icons/sass.svg", logo: "img/stack/sass.webp" },
+    { name: "PostgreSQL", icon: "img/icons/postgresql.svg", logo: "img/stack/postgresql.webp" },
+    { name: "MySQL", icon: "img/icons/mysql.svg", logo: "img/stack/mysql.webp" },
+    { name: "MongoDB", icon: "img/icons/mongodb.svg", logo: "img/stack/mongodb.webp" },
+    { name: "CouchDB", icon: "img/icons/apachecouchdb.svg", logo: "img/stack/couchdb.webp" },
+    { name: "AWS", icon: "img/icons/aws.svg", logo: "img/stack/aws.webp" },
+    { name: "Git", icon: "img/icons/git.svg", logo: "img/stack/git.webp" },
+    { name: "GitHub", icon: "img/icons/github.svg", logo: "img/stack/github.webp" },
+    { name: "GitLab", icon: "img/icons/gitlab.svg", logo: "img/stack/gitlab.webp" },
+    { name: "Bitbucket", icon: "img/icons/bitbucket.svg", logo: "img/stack/bitbucket.webp" },
+    { name: "Figma", icon: "img/icons/figma.svg", logo: "img/stack/figma.webp" },
+    { name: "Jira", icon: "img/icons/jira.svg", logo: "img/stack/jira.webp" },
+    { name: "Trello", icon: "img/icons/trello.svg", logo: "img/stack/trello.webp" }
   ],
 
   // Nhóm kỹ năng (hiện dạng chữ dưới carousel và trong CV)
