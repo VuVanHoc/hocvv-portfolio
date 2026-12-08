@@ -9,6 +9,9 @@
  *  Portfolio luôn hiện TẤT CẢ dự án.
  *  `cv: true`        -> được tick sẵn trong CV; khi export anh vẫn chọn lại được trên trang CV.
  *  `metrics`         -> con số nổi bật (để [] nếu chưa có).
+ *  Trang chi tiết dự án (bấm vào card) dùng thêm các trường tuỳ chọn:
+ *    description (mô tả dài), highlights (gạch đầu dòng việc đã làm),
+ *    client, period, team, gallery (danh sách ảnh trong img/).
  *
  *  Các mục có ghi "TODO" là nội dung mẫu, cần thay bằng thật.
  *  Khi đã thay hết, đổi `sample` thành false để tắt dòng báo mẫu.
@@ -115,6 +118,11 @@ window.SITE = {
       role: "Frontend developer",
       image: "img/worldburger.webp",
       summary: "Brand and ordering website for a hamburger chain in Korea, built for rich motion and eye-catching effects.",
+      description: "TODO: Mô tả dài về dự án: bối cảnh, bài toán, giải pháp và kết quả.",
+      highlights: ["TODO: Việc anh đã làm, kèm con số (vd: giảm 40% thời gian tải trang)."],
+      client: "World Burger (Korea)",
+      period: "",
+      team: "",
       metrics: [],
       stack: ["React", "Animation"],
       link: "https://www.worldburger.co.kr/",

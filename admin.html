@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CV admin</title>
+<meta name="claude:search" content="A private admin page for a personal portfolio: sign in with a secret, tick which projects appear in the public CV, preview the CV live and save the choice. Dark, minimal control panel beside an A4 CV preview.">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet control room, one job: choose the CV's projects.
+   IDEA: a console panel beside the printed sheet it controls.
+   PICTURE: the live CV preview, large, on the right.
+   COLOUR and TYPE: near-black #05070d, electric blue #2f6bff; Geist.
+   LAYOUT: login card centred; then a 360px panel + preview, stacked on phones. */
+:root{color-scheme:dark;--bg:#05070d;--panel:#0c111d;--ink:#e7ecf7;--mute:#8d97ad;--line:#1b2232;--blue:#2f6bff;--ok:#22c55e;--bad:#f87171}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Geist,system-ui,sans-serif;min-height:100vh}
+button,input{font:inherit}
+:focus-visible{outline:2px solid #22d3ee;outline-offset:2px}
+.btn{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.btn.go{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+.mini{min-height:32px;padding:0 10px;font-size:12px;font-weight:500;border-radius:8px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700}
+.brand img{width:28px;height:28px}
+/* login */
+#login{display:grid;place-items:center;min-height:100vh;padding:24px}
+.card{width:min(400px,100%);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px;display:grid;gap:18px;box-shadow:0 30px 80px -40px rgba(47,107,255,.6)}
+.card h1{font-size:22px;margin:0}
+.card p{margin:0;color:var(--mute);font-size:14px}
+label.f{display:grid;gap:6px;font-size:13px;color:var(--mute)}
+input[type=password]{min-height:46px;border-radius:10px;border:1px solid var(--line);background:#070b14;color:var(--ink);padding:0 14px;font-size:16px}
+.msg{font-size:13px;min-height:1.5em;margin:0}.msg.bad{color:var(--bad)}.msg.ok{color:var(--ok)}
+/* app */
+#app{display:none;grid-template-columns:360px minmax(0,1fr);height:100vh}
+#app.on{display:grid}
+.side{border-right:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:18px;overflow:auto}
+.side .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.side h2{font-size:16px;margin:0}
+.side .count{color:var(--mute);font-size:13px;margin:4px 0 0}
+.grp{display:grid;gap:2px}
+.grp h3{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:500;color:var(--mute);margin:6px 0 4px}
+.pick{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:10px;cursor:pointer}
+.pick:hover{background:rgba(47,107,255,.1)}
+.pick input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--blue);flex:none}
+.pick small{display:block;color:var(--mute);font-size:12px}
+.actions{margin-top:auto;display:grid;gap:8px;position:sticky;bottom:0;background:var(--bg);padding-top:12px}
+.actions .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.preview{background:#0a0f1c;display:grid;grid-template-rows:auto 1fr}
+.preview .head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid var(--line);color:var(--mute);font-size:13px}
+.preview iframe{width:100%;height:100%;border:0;background:#eef1f6}
+.dirty{color:#fbbf24}
+@media(max-width:860px){#app.on{display:block;height:auto}.side{border-right:0;border-bottom:1px solid var(--line)}.preview iframe{height:80vh}}
+</style>
+</head>
+<body>
+<section id="login">
+  <form class="card" id="lf">
+    <div class="brand"><img src="img/logo.svg" alt="">CV admin</div>
+    <div><h1>Sign in</h1><p>Enter your admin secret to choose which projects appear in your CV.</p></div>
+    <label class="f">Admin secret<input type="password" id="secret" autocomplete="current-password" required></label>
+    <button class="btn go" type="submit" id="lbtn">Sign in</button>
+    <p class="msg" id="lmsg" role="status"></p>
+  </form>
+</section>
+
+<section id="app">
+  <aside class="side">
+    <div class="top"><div class="brand"><img src="img/logo.svg" alt="">CV admin</div><button class="btn mini" id="out" type="button">Sign out</button></div>
+    <div><h2>Projects in the CV</h2><p class="count" id="count"></p></div>
+    <div id="picks"></div>
+    <div class="actions">
+      <p class="msg" id="smsg" role="status"></p>
+      <div class="row"><button class="btn" id="undo" type="button">Undo changes</button><button class="btn go" id="save" type="button">Save</button></div>
+      <a class="btn" href="index.html">View portfolio ↗</a>
+    </div>
+  </aside>
+  <section class="preview">
+    <div class="head"><span>Live preview. Visitors see this after you save.</span><a class="btn mini" href="cv.html">Open CV ↗</a></div>
+    <iframe id="pv" title="CV preview"></iframe>
+  </section>
+</section>
+
+<script src="data.js"></script>
+<script>
+{
+  const D = window.SITE;
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const TYPES = { company: "Company projects", personal: "Personal projects" };
+  const $ = id => document.getElementById(id);
+  let saved = D.projects.filter(p => p.cv).map(p => p.name), picked = [...saved];
+
+  const api = (path, opt = {}) => fetch("api/" + path, { credentials: "same-origin", cache: "no-store", headers: { "Content-Type": "application/json" }, ...opt })
+    .then(async r => ({ ok: r.ok, status: r.status, data: await r.json().catch(() => ({})) }));
+
+  const groups = Object.keys(TYPES).map(t => [t, D.projects.filter(p => p.type === t)]).filter(g => g[1].length);
+  const other = D.projects.filter(p => !TYPES[p.type]);
+  if (other.length) groups.push(["other", other]);
+  $("picks").innerHTML = groups.map(([t, list]) => `<div class="grp">
+    <h3>${esc(TYPES[t] || "Other projects")}<button class="btn mini" type="button" data-all>Toggle all</button></h3>
+    ${list.map(p => `<label class="pick"><input type="checkbox" value="${esc(p.name)}"><span>${esc(p.name)}<small>${esc([p.category, p.year].filter(Boolean).join(" · "))}</small></span></label>`).join("")}
+  </div>`).join("");
+  const boxes = [...document.querySelectorAll(".pick input")];
+
+  const same = (a, b) => a.length === b.length && a.every(x => b.includes(x));
+  const sync = () => {
+    boxes.forEach(b => b.checked = picked.includes(b.value));
+    const dirty = !same(picked, saved);
+    $("count").innerHTML = `${picked.length} of ${D.projects.length} selected${dirty ? ` · <span class="dirty">unsaved changes</span>` : ""}`;
+    $("save").disabled = !dirty; $("undo").disabled = !dirty;
+    $("pv").contentWindow?.postMessage({ type: "cv-picks", picked }, location.origin);
+  };
+  const msg = (el, text, cls = "") => { $(el).textContent = text; $(el).className = "msg " + cls; };
+
+  boxes.forEach(b => b.addEventListener("change", () => { picked = boxes.filter(x => x.checked).map(x => x.value); sync(); }));
+  document.querySelectorAll("[data-all]").forEach(btn => btn.addEventListener("click", () => {
+    const names = [...btn.closest(".grp").querySelectorAll("input")].map(i => i.value);
+    picked = names.every(n => picked.includes(n)) ? picked.filter(n => !names.includes(n)) : [...new Set([...picked, ...names])];
+    sync();
+  }));
+  $("undo").addEventListener("click", () => { picked = [...saved]; sync(); msg("smsg", ""); });
+  $("save").addEventListener("click", async () => {
+    $("save").disabled = true; msg("smsg", "Saving…");
+    const r = await api("cv-config", { method: "PUT", body: JSON.stringify({ picked }) }).catch(() => ({ ok: false, data: {} }));
+    if (r.ok) { saved = [...r.data.picked]; msg("smsg", "Saved. The public CV now shows these projects.", "ok"); }
+    else if (r.status === 401) { msg("smsg", "Session expired. Sign in again.", "bad"); show(false); }
+    else msg("smsg", r.data.error || "Could not save. Try again.", "bad");
+    sync();
+  });
+
+  const show = on => {
+    $("login").style.display = on ? "none" : "grid";
+    $("app").classList.toggle("on", on);
+    if (on) {
+      $("pv").onload = sync;
+      $("pv").src = "cv.html#embed";
+      api("cv-config").then(r => { if (r.ok && Array.isArray(r.data.picked)) { saved = r.data.picked; picked = [...saved]; } sync(); });
+    } else $("secret").focus();
+  };
+
+  $("lf").addEventListener("submit", async e => {
+    e.preventDefault();
+    $("lbtn").disabled = true; msg("lmsg", "Checking…");
+    const r = await api("login", { method: "POST", body: JSON.stringify({ secret: $("secret").value }) }).catch(() => ({ ok: false, data: { error: "Server not reachable" } }));
+    $("lbtn").disabled = false; $("secret").value = "";
+    if (r.ok) { msg("lmsg", ""); show(true); }
+    else msg("lmsg", r.data.error || "Sign-in failed", "bad");
+  });
+  $("out").addEventListener("click", async () => { await api("login", { method: "DELETE" }).catch(() => {}); show(false); });
+
+  api("login").then(r => {
+    if (r.ok && r.data.admin) show(true);
+    else { show(false); if (r.ok && r.data.configured === false) msg("lmsg", "Server setup is not finished: ADMIN_SECRET or the CV_CONFIG KV binding is missing.", "bad"); }
+  }).catch(() => { show(false); msg("lmsg", "Admin API not reachable here. Use the live site.", "bad"); });
+}
+</script>
+</body>
+</html>

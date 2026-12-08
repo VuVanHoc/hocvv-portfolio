@@ -22,3 +22,10 @@ Build command: để trống. Deploy command: `npx wrangler deploy`.
 Framework preset: None, Build command: để trống, Build output directory: `/`.
 
 Mỗi lần push lên `main`, site tự deploy lại.
+
+## Trang admin (chọn dự án cho CV)
+`/admin` — đăng nhập bằng secret, tick dự án muốn đưa vào CV, bấm Save. CV công khai đọc lựa chọn này.
+Cần cấu hình trên Cloudflare Pages (Settings → Variables and Secrets / Bindings):
+- Secret `ADMIN_SECRET`: mật khẩu admin (chỉ anh biết, không để trong repo).
+- KV namespace binding tên `CV_CONFIG`.
+Code server nằm trong `functions/` (Pages Functions).
