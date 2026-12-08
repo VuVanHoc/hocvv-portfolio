@@ -27,6 +27,7 @@ window.SITE = {
     tagline: "I build fast, beautiful web products that people love to use.",
     location: "Hanoi, Vietnam",
     avatar: "img/avatar.webp",
+    portrait: "img/portrait.webp",
     email: "hocvanvu1999@gmail.com",
     phone: "(+84) 961 868 528",
     website: "",
