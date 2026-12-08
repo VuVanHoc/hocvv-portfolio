@@ -28,6 +28,8 @@ window.SITE = {
     location: "Hanoi, Vietnam",
     avatar: "img/avatar.webp",
     portrait: "img/portrait.webp",
+    // Ảnh: "hero" = avatar tròn cạnh tên ở đầu trang, "about" = ảnh lớn trong mục About
+    photo: "hero",
     email: "hocvanvu1999@gmail.com",
     phone: "(+84) 961 868 528",
     website: "",
