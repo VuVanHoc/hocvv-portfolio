@@ -230,7 +230,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--blue)}
   .group,.group:nth-child(n+5){grid-column:span 6}.about,.contact{grid-column:1/-1}.xp>li{grid-template-columns:1fr;gap:10px}}
 @media(max-width:640px){.cta .socials{margin-left:-10px}nav .links{display:none}nav .btn.solid{padding:0 14px}.avatar{width:56px;height:56px}.photo-about .aphoto,.photo-about .about{grid-column:1/-1}.photo-about .aphoto{min-height:340px}.metric{min-height:148px;gap:20px}.metric b{font-size:40px}.group,.group:nth-child(n+5){grid-column:1/-1}.filters{flex-direction:column;align-items:stretch}.tabs{align-self:flex-start}.modal{padding:0}.sheet{height:100%;border-radius:0}.dpanel{top:0;right:0;bottom:0;width:100%;border-radius:0}}
 @media(max-width:400px){.metric b{font-size:36px}.metric span{font-size:13px}}
-/* bold hero variant: oversized headline, cut-out portrait on a blue disc, floating cards, icon tiles */
+/* bold hero variant: oversized headline, cut-out portrait on a rounded blue shape, floating cards, icon tiles */
 .bold{display:none}.style-bold .hero>.bento{display:none}.style-bold .bold{display:block}
 .bold .stage{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,64px);align-items:center;padding:clamp(12px,3vw,40px) 0 clamp(36px,4vw,56px)}
 .bold .kicker{display:flex;align-items:center;gap:10px;color:var(--mute);margin-bottom:22px}
@@ -240,11 +240,10 @@ footer a{text-decoration:none}footer a:hover{color:var(--blue)}
 .bold h1 span{display:block;color:var(--blue)}
 .bold .lede{margin:26px 0 30px;font-size:clamp(17px,1.5vw,20px);line-height:1.6;max-width:46ch;color:var(--text)}
 .visual{--s:min(440px,36vw);position:relative;width:var(--s);height:calc(var(--s)*1.2);justify-self:center}
-.visual .ring{position:absolute;left:-7%;right:-7%;bottom:-7%;aspect-ratio:1;border-radius:50%;border:2px dashed color-mix(in srgb,var(--blue) 45%,transparent);animation:spin 60s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.visual .disc{position:absolute;left:0;right:0;bottom:0;aspect-ratio:1;border-radius:50%;background:var(--solid)}
-.visual .disc::after{content:"";position:absolute;inset:0;border-radius:inherit;background-image:linear-gradient(rgba(255,255,255,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.1) 1px,transparent 1px);background-size:28px 28px}
-.visual .cut{position:absolute;inset:0;border-radius:0 0 calc(var(--s)/2) calc(var(--s)/2);overflow:hidden}
+.visual .shape{position:absolute;left:0;right:0;bottom:0;width:100%;aspect-ratio:1;overflow:visible}
+.visual .shape .fill{fill:var(--solid)}
+.visual .shape .outline{fill:none;stroke:color-mix(in srgb,var(--blue) 45%,transparent);stroke-width:.6;stroke-dasharray:2 2;transform-origin:50% 50%;transform:scale(1.12) rotate(-4deg)}
+.visual .cut{position:absolute;inset:0;clip-path:url(#cutclip)}
 .visual .cut img{position:absolute;left:50%;bottom:0;width:112%;transform:translateX(-50%);display:block}
 .float{position:absolute;z-index:2;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 48px -24px light-dark(rgba(15,23,42,.35),rgba(0,0,0,.7));padding:12px 14px;animation:bob 7s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-10px)}}
@@ -256,7 +255,8 @@ footer a{text-decoration:none}footer a:hover{color:var(--blue)}
 .ico svg{width:22px;height:22px}
 .metric.accent .metric .ico,.metric.accent .ico{background:rgba(255,255,255,.16);color:#fff}
 @media(max-width:960px){.bold .stage{grid-template-columns:1fr}.visual{--s:min(380px,64vw);margin:40px auto 0}.feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.visual{--s:min(300px,66vw)}/* motion */
+@media(max-width:640px){.visual{--s:min(300px,66vw)}.bold .cta .socials{width:100%}}
+/* motion */
 @keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .hero .tile{animation:up .8s var(--ease) both}
 .hero .tile:nth-child(2){animation-delay:.08s}.hero .tile:nth-child(3){animation-delay:.16s}.hero .tile:nth-child(4){animation-delay:.22s}.hero .tile:nth-child(5){animation-delay:.28s}.hero .tile:nth-child(6){animation-delay:.34s}
@@ -354,8 +354,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--blue)}
           <span class="socials">${links.filter(l => ICONS[l[0]]).map(l => `<a class="icon-btn" href="${esc(l[1])}" aria-label="${l[0]}" title="${l[0]}"${l[0] === "Email" ? "" : ' target="_blank" rel="noopener"'}>${ICONS[l[0]]}</a>`).join("")}</span></div>
       </div>
       <div class="visual">
-        <div class="ring" aria-hidden="true"></div>
-        <div class="disc" aria-hidden="true"></div>
+        <svg class="shape" viewBox="0 0 100 100" aria-hidden="true"><defs><pattern id="hgrid" width="6.4" height="6.4" patternUnits="userSpaceOnUse"><path d="M6.4 0H0V6.4" fill="none" stroke="rgba(255,255,255,.12)" stroke-width=".25"/></pattern><clipPath id="cutclip" clipPathUnits="objectBoundingBox"><path d="M0.2082 0.2369 L0.3318 0.2131 Q0.4000 0.2000 0.4582 0.2324 L0.4618 0.2343 Q0.5200 0.2667 0.5859 0.2470 L0.7341 0.2030 Q0.8000 0.1833 0.8412 0.2305 L0.9188 0.3195 Q0.9600 0.3667 0.9430 0.4233 L0.9170 0.5101 Q0.9000 0.5667 0.9192 0.6228 L0.9608 0.7439 Q0.9800 0.8000 0.9305 0.8412 L0.8295 0.9254 Q0.7800 0.9667 0.7131 0.9495 L0.5869 0.9172 Q0.5200 0.9000 0.4541 0.9196 L0.3059 0.9637 Q0.2400 0.9833 0.1880 0.9443 L0.0920 0.8724 Q0.0400 0.8333 0.0570 0.7767 L0.0830 0.6899 Q0.1000 0.6333 0.0779 0.5780 L0.0421 0.4887 Q0.0200 0.4333 0.0535 0.3821 L0.1065 0.3012 Q0.1400 0.2500 0.2082 0.2369Z M0 0 L1 0 L1 0.45 L0 0.45Z"/></clipPath></defs><path class="outline" d="M20.8207 8.4260 L33.1793 5.5740 Q40.0000 4.0000 45.8244 7.8829 L46.1756 8.1171 Q52.0000 12.0000 58.5922 9.6456 L73.4078 4.3544 Q80.0000 2.0000 84.1172 7.6612 L91.8828 18.3388 Q96.0000 24.0000 94.3023 30.7910 L91.6977 41.2090 Q90.0000 48.0000 91.9230 54.7307 L96.0770 69.2693 Q98.0000 76.0000 93.0503 80.9497 L82.9497 91.0503 Q78.0000 96.0000 71.3095 93.9414 L58.6905 90.0586 Q52.0000 88.0000 45.4078 90.3544 L30.5922 95.6456 Q24.0000 98.0000 18.7969 93.3172 L9.2031 84.6828 Q4.0000 80.0000 5.6977 73.2090 L8.3023 62.7910 Q10.0000 56.0000 7.7864 49.3592 L4.2136 38.6408 Q2.0000 32.0000 5.3520 25.8547 L10.6480 16.1453 Q14.0000 10.0000 20.8207 8.4260Z"/><path class="fill" d="M20.8207 8.4260 L33.1793 5.5740 Q40.0000 4.0000 45.8244 7.8829 L46.1756 8.1171 Q52.0000 12.0000 58.5922 9.6456 L73.4078 4.3544 Q80.0000 2.0000 84.1172 7.6612 L91.8828 18.3388 Q96.0000 24.0000 94.3023 30.7910 L91.6977 41.2090 Q90.0000 48.0000 91.9230 54.7307 L96.0770 69.2693 Q98.0000 76.0000 93.0503 80.9497 L82.9497 91.0503 Q78.0000 96.0000 71.3095 93.9414 L58.6905 90.0586 Q52.0000 88.0000 45.4078 90.3544 L30.5922 95.6456 Q24.0000 98.0000 18.7969 93.3172 L9.2031 84.6828 Q4.0000 80.0000 5.6977 73.2090 L8.3023 62.7910 Q10.0000 56.0000 7.7864 49.3592 L4.2136 38.6408 Q2.0000 32.0000 5.3520 25.8547 L10.6480 16.1453 Q14.0000 10.0000 20.8207 8.4260Z"/><path d="M20.8207 8.4260 L33.1793 5.5740 Q40.0000 4.0000 45.8244 7.8829 L46.1756 8.1171 Q52.0000 12.0000 58.5922 9.6456 L73.4078 4.3544 Q80.0000 2.0000 84.1172 7.6612 L91.8828 18.3388 Q96.0000 24.0000 94.3023 30.7910 L91.6977 41.2090 Q90.0000 48.0000 91.9230 54.7307 L96.0770 69.2693 Q98.0000 76.0000 93.0503 80.9497 L82.9497 91.0503 Q78.0000 96.0000 71.3095 93.9414 L58.6905 90.0586 Q52.0000 88.0000 45.4078 90.3544 L30.5922 95.6456 Q24.0000 98.0000 18.7969 93.3172 L9.2031 84.6828 Q4.0000 80.0000 5.6977 73.2090 L8.3023 62.7910 Q10.0000 56.0000 7.7864 49.3592 L4.2136 38.6408 Q2.0000 32.0000 5.3520 25.8547 L10.6480 16.1453 Q14.0000 10.0000 20.8207 8.4260Z" fill="url(#hgrid)"/></svg>
         <div class="cut"><img src="${esc(P.cutout || P.portrait)}" alt="Portrait of ${esc(P.fullName || P.name)}"></div>
         <div class="float f3"><i></i>Available for new projects</div>
       </div>
