@@ -31,7 +31,7 @@ window.SITE = {
     // Ảnh: "hero" = avatar tròn cạnh tên ở đầu trang, "about" = ảnh lớn trong mục About
     photo: "hero",
     // Kiểu đầu trang: "bento" (lưới ô) hoặc "bold" (chữ lớn + ảnh tách nền)
-    heroStyle: "bold",
+    heroStyle: "bento",
     cutout: "img/portrait-cutout.webp",
     email: "hocvanvu1999@gmail.com",
     phone: "(+84) 961 868 528",
